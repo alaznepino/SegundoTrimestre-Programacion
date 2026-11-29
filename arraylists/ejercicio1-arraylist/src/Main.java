@@ -1,62 +1,82 @@
 // 1. Crea un arraylist para guardar valores de tipo real (Float o Double)
-//que iremos introduciendo por teclado hasta finalizar (mientras quiera continuar). Posteriormente muestra un menu para que el usuario ´
-//pueda realizar las siguientes operaciones:
-//a) Visualizar el valor maximo y el m ´ ´ınimo.
-//b) Solicitar un numero y buscarlo. Muestra un mensaje indicando ´
+//que iremos introduciendo por teclado hasta finalizar (mientras quiera continuar). Posteriormente
+// muestra un menu para que el usuario pueda realizar las siguientes operaciones:
+//a) Visualizar el valor máximo y el mínimo.
+//b) Solicitar un número y buscarlo. Muestra un mensaje indicando
 //si lo has encontrado o no.
-//c) Solicitar un numero, buscarlo y borrarlo. Sino se encuentra mues- ´
-//tra un mensaje de error.
+//c) Solicitar un número, buscarlo y borrarlo. Si no se encuentra muestra un mensaje de error.
 //d) Convertir el arrayList en un array.
-//e) Si no esta vac´ıo, mostrar el numero de elementos que contiene. ´
+//e) Si no está vacío, mostrar el número de elementos que contiene.
 //f) Insertar un nuevo elemento por el final.
-//g) Insertar un nuevo elemento en la posicion que te indique el ´
-//usuario.
-//h) Borrar un elemento de una posicion concreta. ´
-//i) Calcular la suma y la media aritmetica de los valores contenidos. ´
+//g) Insertar un nuevo elemento en la posición que te indique el usuario.
+//h) Borrar un elemento de una posición concreta.
+//i) Calcular la suma y la media aritmética de los valores contenidos.
 //j) Finalizar.
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class Main {
     public static Scanner sc = new Scanner(System.in);
+    public static ArrayList<Double> miLista = new ArrayList<>();
+
     public static void main(String[] args) {
         try {
+            rellenarArray();
             menu();
         } catch (Exception e) {
             System.out.println("Error: algo ha sucedido mal");
         }
     }
 
+    public static void rellenarArray() {
+        String respuesta = "";
+        int i = 0;
+        do {
+            System.out.println("Agrega el número " + (i + 1));
+            double numero = sc.nextDouble();
+            sc.nextLine();
+            miLista.add(numero);
+            i++;
+            System.out.println("Quieres seguir?");
+            respuesta = sc.nextLine();
+        } while (respuesta.equalsIgnoreCase("si"));
+        System.out.println(miLista);
+    }
+
     public static void menu() {
         char letra = 0;
         do {
             try {
-                System.out.println("a) Visualizar el valor maximo y el mínimo.\n" +
-                        "b) Solicitar un numero y buscarlo. Muestra un mensaje indicando ´\n" +
-                        "si lo has encontrado o no.\n" +
-                        "c) Solicitar un numero, buscarlo y borrarlo. Sino se encuentra muestra un mensaje de error.\n" +
-                        "d) Convertir el arrayList en un array.\n" +
-                        "e) Si no esta vac´ıo, mostrar el numero de elementos que contiene. ´\n" +
-                        "f) Insertar un nuevo elemento por el final.\n" +
-                        "g) Insertar un nuevo elemento en la posición que te indique el usuario.\n" +
-                        "h) Borrar un elemento de una posición concreta.\n" +
-                        "i) Calcular la suma y la media aritmética de los valores contenidos.\n" +
-                        "j) Finalizar. \n" +
-                        "Escoge una letra: ");
+                System.out.println("""
+                        Qué quieres hacer?\s
+                        a) Visualizar el valor máximo y el mínimo.
+                        b) Solicitar un numero y buscarlo. Muestra un mensaje indicando si lo has encontrado o no.
+                        c) Solicitar un numero, buscarlo y borrarlo. Sino se encuentra muestra un mensaje de error.
+                        d) Convertir el arrayList en un array.
+                        e) Si no esta vacío, mostrar el numero de elementos que contiene.
+                        f) Insertar un nuevo elemento por el final.
+                        g) Insertar un nuevo elemento en la posición que te indique el usuario.
+                        h) Borrar un elemento de una posición concreta.
+                        i) Calcular la suma y la media aritmética de los valores contenidos.
+                        j) Finalizar.\s
+                        Escoge una letra:\s""");
 
                 letra = sc.nextLine().charAt(0);
 
                 switch (letra) {
                     case 'a' -> valorMaxMin();
-                    case 'b' -> System.out.println("Dos");
-                    case 'c' -> System.out.println("Tres");
-                    case 'd' -> System.out.println("Cuatro");
-                    case 'e' -> System.out.println("Cinco");
-                    case 'f' -> System.out.println("Seis");
-                    case 'g' -> System.out.println("Siete");
-                    case 'h' -> System.out.println("Ocho");
-                    case 'i' -> System.out.println("Nueve");
+                    case 'b' -> buscaNumero();
+                    case 'c' -> borraNumero();
+                    case 'd' -> convertirArray();
+                    case 'e' -> numElementos();
+                    case 'f' -> addFinal();
+                    case 'g' -> addPosicion();
+                    case 'h' -> borraElem();
+                    case 'i' -> sumaMedia();
                     case 'j' -> System.out.println("Finalizando el proyecto...");
+                    default -> System.out.println("Error: has añadido algo incorrecto");
                 }
             } catch (Exception e) {
                 System.out.println("Ha sucedido un error");
@@ -64,7 +84,89 @@ public class Main {
         } while (letra != 'j');
     }
 
-    public static void valorMaxMin(){
+    public static void valorMaxMin() {
+        double valorMax = miLista.getFirst();
+        double valorMin = miLista.getFirst();
+        for (int i = 0; i < miLista.size(); i++) {
+            if (valorMax < miLista.get(i)) {
+                valorMax = miLista.get(i);
+            } else if (valorMin > miLista.get(i)) {
+                valorMin = miLista.get(i);
+            }
+        }
+        System.out.println("El número mayor es " + valorMax + " y el menor " + valorMin);
+    }
 
+    public static void buscaNumero() {
+        System.out.println("Qué numero quieres buscar?");
+        double numBusca = sc.nextDouble();
+        sc.nextLine();
+
+        if (miLista.contains(numBusca)) {
+            System.out.println("Se ha encontrado el número");
+        } else {
+            System.out.println("No se ha encontrado el número");
+        }
+    }
+
+    public static void borraNumero() {
+        System.out.println("Qué numero quieres borrar?");
+        double numBorra = sc.nextDouble();
+        sc.nextLine();
+
+        if (miLista.contains(numBorra)) {
+            miLista.remove(numBorra);
+        } else {
+            System.out.println("No se ha encontrado el número");
+        }
+        System.out.println(miLista);
+    }
+
+    public static void convertirArray() {
+        Double[] listaArray = miLista.toArray(new Double[0]);
+        System.out.println(Arrays.toString(listaArray));
+    }
+
+    public static void numElementos() {
+        System.out.println(miLista.size());
+    }
+
+    public static void addFinal() {
+        System.out.println("Dime el número que quieras añadir");
+        double addNum = sc.nextDouble();
+        sc.nextLine();
+
+        miLista.add(addNum);
+        System.out.println(miLista);
+    }
+
+    public static void addPosicion() {
+        System.out.println("Dime el número que quieras añadir");
+        double addNumPos = sc.nextDouble();
+
+        System.out.println("En qué posición?");
+        int posicion = sc.nextInt();
+        sc.nextLine();
+
+        miLista.add(posicion, addNumPos);
+        System.out.println(miLista);
+    }
+
+    public static void borraElem(){
+        System.out.println("Qué posición quieres borrar?");
+        int borrPosicion = sc.nextInt();
+        sc.nextLine();
+
+        miLista.remove(borrPosicion);
+        System.out.println(miLista);
+    }
+
+    public static void sumaMedia(){
+        double suma = 0;
+        for (int i = 0; i < miLista.size(); i++) {
+            suma += miLista.get(i);
+        }
+        double media = suma / miLista.size();
+        System.out.println("La suma es " + suma + " y la media es " + media);
     }
 }
