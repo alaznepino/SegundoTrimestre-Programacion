@@ -15,11 +15,13 @@
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Main {
     public static Scanner sc = new Scanner(System.in);
     public static ArrayList<Double> miLista = new ArrayList<>();
+    public static boolean error;
 
     public static void main(String[] args) {
         try {
@@ -31,18 +33,34 @@ public class Main {
     }
 
     public static void rellenarArray() {
-        String respuesta = "";
+        String respuesta;
         int i = 0;
         do {
+            double numero = 0;
             System.out.println("Agrega el número " + (i + 1));
-            double numero = sc.nextDouble();
-            sc.nextLine();
+            numero = agregarNum();
             miLista.add(numero);
             i++;
+            sc.nextLine();
             System.out.println("Quieres seguir?");
             respuesta = sc.nextLine();
         } while (respuesta.equalsIgnoreCase("si"));
         System.out.println(miLista);
+    }
+
+    public static double agregarNum(){
+        double numero = 0;
+        do {
+            error = true;
+            try {
+                numero = sc.nextDouble();
+                error = false;
+            } catch (InputMismatchException e) {
+                System.out.println("No has añadido un numero, vuelve a intentarlo");
+                sc.nextLine();
+            }
+        } while(error);
+        return numero;
     }
 
     public static void menu() {
