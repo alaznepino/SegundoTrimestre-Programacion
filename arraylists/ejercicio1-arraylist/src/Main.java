@@ -102,6 +102,8 @@ public class Main {
         } while (letra != 'j');
     }
 
+    // otra opcion: collections.max(miLista)/min
+    // ordenarlo con Comparator.naturalOrder y coger el primero y último
     public static void valorMaxMin() {
         double valorMax = miLista.getFirst();
         double valorMin = miLista.getFirst();
@@ -120,7 +122,7 @@ public class Main {
         do {
             error = true;
             try {
-                System.out.println("Qué numero quieres buscar?");
+                System.out.println("Qué numero quieres buscar?"); //puedo añadir esto a la funcion de pedir numero
                 numBusca = sc.nextDouble();
                 sc.nextLine();
                 error = false;
@@ -166,6 +168,7 @@ public class Main {
     }
 
     public static void numElementos() {
+        // si la lista está vacia (miLista.isEmpty())...
         System.out.println(miLista.size());
     }
 
