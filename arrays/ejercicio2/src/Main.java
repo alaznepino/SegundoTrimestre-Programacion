@@ -7,17 +7,44 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        int suma = 0;
+        int[] listaNumeros = new int[cantidad()];
+
+        try {
+            valorPosi(listaNumeros);
+            suma(listaNumeros);
+        } catch (Exception e) {
+            System.out.println("Algo ha sucedido mal");
+        }
+    }
+
+    public static int cantidad() {
         Scanner sc = new Scanner(System.in);
-        int cantidadNum = sc.nextInt();
-        int[] listaNumeros = new int[cantidadNum];
+        boolean error;
+        int tamanio = 0;
+        do {
+            error = true;
+            try {
+                System.out.println("Cuál es el tamaño del array?");
+                tamanio = sc.nextInt();
+                error = false;
+            } catch (Exception e) {
+                System.out.println("No has añadido un número válido.");
+            }
+        } while (error);
+        return tamanio;
+    }
 
+    public static void valorPosi(int[] listaNumeros) {
+        for (int i = 0; i < listaNumeros.length; i++) {
+            listaNumeros[i] = (int) (Math.random() * 100);
+            System.out.println(listaNumeros[i]);
+        }
+    }
 
-        for (int x = 0; x < listaNumeros.length; x++) {
-            System.out.println("Introduce el número " + x);
-            listaNumeros[x] = (int) Math.random();
-            System.out.println(listaNumeros[x]);
-            suma = suma + listaNumeros[x];
+    public static void suma(int[] listaNumeros) {
+        int suma = 0;
+        for (int listaNumero : listaNumeros) {
+            suma = suma + listaNumero;
         }
 
         System.out.println("La suma es: " + suma);
