@@ -48,7 +48,7 @@ public class Main {
         System.out.println(miLista);
     }
 
-    public static double agregarNum(){
+    public static double agregarNum() {
         double numero = 0;
         do {
             error = true;
@@ -59,7 +59,7 @@ public class Main {
                 System.out.println("No has añadido un numero, vuelve a intentarlo");
                 sc.nextLine();
             }
-        } while(error);
+        } while (error);
         return numero;
     }
 
@@ -94,7 +94,7 @@ public class Main {
                     case 'h' -> borraElem();
                     case 'i' -> sumaMedia();
                     case 'j' -> System.out.println("Finalizando el proyecto...");
-                    default -> System.out.println("Error: has añadido algo incorrecto");
+                    default -> System.out.println("Error: no existe esa opción");
                 }
             } catch (Exception e) {
                 System.out.println("Ha sucedido un error");
@@ -116,9 +116,19 @@ public class Main {
     }
 
     public static void buscaNumero() {
-        System.out.println("Qué numero quieres buscar?");
-        double numBusca = sc.nextDouble();
-        sc.nextLine();
+        double numBusca = 0;
+        do {
+            error = true;
+            try {
+                System.out.println("Qué numero quieres buscar?");
+                numBusca = sc.nextDouble();
+                sc.nextLine();
+                error = false;
+            } catch (Exception e) {
+                System.out.println("Error: no has añadido un número");
+                sc.next();
+            }
+        } while (error);
 
         if (miLista.contains(numBusca)) {
             System.out.println("Se ha encontrado el número");
@@ -128,9 +138,19 @@ public class Main {
     }
 
     public static void borraNumero() {
-        System.out.println("Qué numero quieres borrar?");
-        double numBorra = sc.nextDouble();
-        sc.nextLine();
+        double numBorra = 0;
+        do {
+            error = true;
+            try {
+                System.out.println("Qué numero quieres borrar?");
+                numBorra = sc.nextDouble();
+                sc.nextLine();
+                error = false;
+            } catch (Exception e) {
+                System.out.println("Error: no has añadido un tipo de dato válido");
+                sc.next();
+            }
+        } while (error);
 
         if (miLista.contains(numBorra)) {
             miLista.remove(numBorra);
@@ -150,17 +170,15 @@ public class Main {
     }
 
     public static void addFinal() {
-        System.out.println("Dime el número que quieras añadir");
-        double addNum = sc.nextDouble();
-        sc.nextLine();
+        double addNum = pedirNum();
 
         miLista.add(addNum);
         System.out.println(miLista);
+        sc.nextLine();
     }
 
     public static void addPosicion() {
-        System.out.println("Dime el número que quieras añadir");
-        double addNumPos = sc.nextDouble();
+        double addNumPos = pedirNum();
 
         System.out.println("En qué posición?");
         int posicion = sc.nextInt();
@@ -170,7 +188,23 @@ public class Main {
         System.out.println(miLista);
     }
 
-    public static void borraElem(){
+    public static double pedirNum() {
+        double addNum = 0;
+        do {
+            error = true;
+            try {
+                System.out.println("Dime el número que quieras añadir");
+                addNum = sc.nextDouble();
+                error = false;
+            } catch (Exception e) {
+                System.out.println("No has añadido un tipo de dato correcto");
+                sc.next();
+            }
+        } while (error);
+        return addNum;
+    }
+
+    public static void borraElem() {
         System.out.println("Qué posición quieres borrar?");
         int borrPosicion = sc.nextInt();
         sc.nextLine();
@@ -179,7 +213,7 @@ public class Main {
         System.out.println(miLista);
     }
 
-    public static void sumaMedia(){
+    public static void sumaMedia() {
         double suma = 0;
         for (int i = 0; i < miLista.size(); i++) {
             suma += miLista.get(i);
