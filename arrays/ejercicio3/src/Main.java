@@ -13,22 +13,12 @@
 import java.util.Scanner;
 
 public class Main {
+    public static Scanner sc = new Scanner(System.in);
+
     public static char[] abecedario = {'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'Ñ', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'};
     public static StringBuilder cadena = new StringBuilder();
     public static void main(String[] args) {
         anadirLetra();
-    }
-
-    public static int pedirPosic() {
-        Scanner sc = new Scanner(System.in);
-        int posicion = 0;
-        try {
-            System.out.println("Dime una posición");
-            posicion = sc.nextInt();
-        } catch (Exception e) {
-            System.out.println("No has añadido un tipo de dato válido");
-        }
-        return posicion;
     }
 
     public static void anadirLetra() {
@@ -44,3 +34,15 @@ public class Main {
         }
         System.out.println("Cadena resultante: " + cadena);
     }
+
+    public static int pedirPosic() {
+        int posicion = 0;
+        try {
+            System.out.println("Dime una posición");
+            posicion = sc.nextInt();
+        } catch (Exception e) {
+            System.out.println("No has añadido un tipo de dato válido");
+        }
+        return posicion;
+    }
+}
