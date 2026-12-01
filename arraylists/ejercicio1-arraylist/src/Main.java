@@ -20,7 +20,7 @@ import java.util.Scanner;
 
 public class Main {
     public static Scanner sc = new Scanner(System.in);
-    public static ArrayList<Double> miLista = new ArrayList<>();
+    public static ArrayList<Double> miLista = new ArrayList<>(); // no inicializar aquí
     public static boolean error;
 
     public static void main(String[] args) {
@@ -36,10 +36,8 @@ public class Main {
         String respuesta;
         int i = 0;
         do {
-            double numero = 0;
             System.out.println("Agrega el número " + (i + 1));
-            numero = agregarNum();
-            miLista.add(numero);
+            miLista.add(agregarNum());
             i++;
             sc.nextLine();
             System.out.println("Quieres seguir?");
@@ -107,6 +105,7 @@ public class Main {
     public static void valorMaxMin() {
         double valorMax = miLista.getFirst();
         double valorMin = miLista.getFirst();
+
         for (int i = 0; i < miLista.size(); i++) {
             if (valorMax < miLista.get(i)) {
                 valorMax = miLista.get(i);
@@ -218,8 +217,8 @@ public class Main {
 
     public static void sumaMedia() {
         double suma = 0;
-        for (int i = 0; i < miLista.size(); i++) {
-            suma += miLista.get(i);
+        for (Double aDouble : miLista) {
+            suma += aDouble;
         }
         double media = suma / miLista.size();
         System.out.println("La suma es " + suma + " y la media es " + media);
