@@ -41,9 +41,29 @@ public class Main {
                     "4. Ver jugadores"
             );
 
+            int num2 = sc.nextInt();
+
+            switch (num2){
+                case 1 -> darAlta();
+                case 2 -> darBaja();
+                case 3 -> modificar();
+                case 4 -> mostrar();
+            }
 
         } while (num != 5);
     }
+    public static void darAlta(){
 
+    }
+
+    public static void darBaja(){
+
+    }
+
+    public static void modificar(){
+
+    }
+
+    public static void mostrar(){}
 
 }
