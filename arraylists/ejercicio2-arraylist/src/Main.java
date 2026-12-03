@@ -13,7 +13,7 @@ public class Main {
     public static ArrayList<String> alumnos = new ArrayList<>();
     public static ArrayList<ArrayList<String>> asignaturas = new ArrayList<>();
     public static ArrayList<ArrayList<Integer>> notas = new ArrayList<>();
-
+    // incializarlos dentro de main
     public static Scanner sc = new Scanner(System.in);
 
     public static void main(String[] args) {
@@ -45,7 +45,8 @@ public class Main {
     public static void asigMatricula() {
         String respuesta = null;
         for (int i = 0; i < alumnos.size(); i++) {
-            asignaturas.add(new ArrayList<>()); // con esto creo "carpetas" para cada alumno
+            asignaturas.add(new ArrayList<>()); // con esto creo nuevas filas para cada alumno
+            // hay que comprobar que no esté ya metido
             do {
 
                 System.out.println("En qué asignatura está matriculada/o el alumno " + i);
@@ -65,14 +66,18 @@ public class Main {
     }
 
     public static void asigNotas() {
-
+        //notas.get(notas.size() - 1).add(nota)
+        notas.add(new ArrayList<>()); // para añadir filas para cada nota
     }
 
     public static void notaMediaAsig() {
+        //hay que mirar si tiene la asignatura
+        //si es asi, suma += notas.get(x).get(posicion)
         System.out.println("La nota media de la asignatura es: ");
     }
 
     public static void notaMediaAlumn() {
+        //recorrer cada fila de alumnos con dos for
         System.out.println("La nota media del alumno es: ");
 
     }
