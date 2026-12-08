@@ -17,6 +17,9 @@ public class Main {
     public static void main(String[] args) {
 
         porteros = new HashSet<>();
+        defensas = new HashSet<>();
+        delanteros = new HashSet<>();
+        centrocampistas = new HashSet<>();
         sc = new Scanner(System.in);
 
         menu();
@@ -33,6 +36,7 @@ public class Main {
                     "5. Salir");
 
             num = sc.nextInt();
+            sc.nextLine();
 
             System.out.println("Qué quieres hacer con este grupo?" +
                     "1. Dar de alta" +
@@ -42,6 +46,7 @@ public class Main {
             );
 
             int num2 = sc.nextInt();
+            sc.nextLine();
 
             switch (num2){
                 case 1 -> darAlta();
