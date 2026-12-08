@@ -3,12 +3,21 @@ import java.util.Scanner;
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int[] codigo = {10, 23, 30, 47, 55, 65, 135, 256, 526, 663};
-        int[] unidades = new int[10];
-        int producto = 0;
+    public static int[] codigo = {10, 23, 30, 47, 55, 65, 135, 256, 526, 663};
+    public static int[] unidades = new int[10];
 
+    public static void main(String[] args) {
+        try {
+            ventas();
+            resultado();
+        } catch (Exception e) {
+            System.out.println("Ha ocurrido un error");
+        }
+    }
+
+    public static void ventas() {
+        Scanner sc = new Scanner(System.in);
+        int producto = 0;
 
         do {
             System.out.println("Dime el código del producto (0 para terminar)");
@@ -28,7 +37,9 @@ public class Main {
                 System.out.println("No existe ese codigo");
             }
         } while (producto != 0);
+    }
 
+    public static void resultado() {
         int aux;
         int aux2;
         for (int i = 0; i < unidades.length - 1; i++) {
@@ -44,7 +55,6 @@ public class Main {
                 }
             }
         }
-
         for (int i = 0; i < codigo.length; i++) {
             System.out.println("Del código " + codigo[i] + " se han vendido: " + unidades[i]);
         }
