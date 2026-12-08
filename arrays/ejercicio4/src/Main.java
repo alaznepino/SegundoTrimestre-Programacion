@@ -5,15 +5,22 @@ import java.util.Scanner;
 //Desarrolla un programa que solicite al usuario un mes en letra y
 // que compruebe que es correcto.
 public class Main {
+    public static Scanner sc = new Scanner(System.in);
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
         String[] meses ={"enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"};
 
-        System.out.println("Dime un mes");
-        String tecleaMes = sc.nextLine().toLowerCase(Locale.ROOT);
+        System.out.println(existeMes(meses)); //un if para escribir si es correcto o no
+    }
 
-        boolean existeMes = Arrays.asList(meses).contains(tecleaMes);
+    public static boolean existeMes(String[] meses){
+        String tecleaMes = null;
+        try {
+            System.out.println("Dime un mes");
+            tecleaMes = sc.nextLine().toLowerCase(Locale.ROOT);
+        } catch (Exception e) {
+            System.out.println("Ha ocurrido un error");
+        }
 
-        System.out.println(existeMes); //un if para escribir si es correcto o no
+        return Arrays.asList(meses).contains(tecleaMes);
     }
 }
