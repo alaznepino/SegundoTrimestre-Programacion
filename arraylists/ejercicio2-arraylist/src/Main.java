@@ -6,17 +6,22 @@
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Scanner;
 
 public class Main {
     public static String[] asignaturasValidas = {"PROG", "LM", "ED", "BBDD", "ING", "IPE", "DIGI", "SOST"};
-    public static ArrayList<String> alumnos = new ArrayList<>();
-    public static ArrayList<ArrayList<String>> asignaturas = new ArrayList<>();
-    public static ArrayList<ArrayList<Integer>> notas = new ArrayList<>();
+    public static ArrayList<String> alumnos;
+    public static ArrayList<ArrayList<String>> asignaturas;
+    public static ArrayList<ArrayList<Integer>> notas;
     // incializarlos dentro de main
     public static Scanner sc = new Scanner(System.in);
 
     public static void main(String[] args) {
+
+        alumnos = new ArrayList<>();
+        asignaturas = new ArrayList<>();
+        notas = new ArrayList<>();
 
         try {
             pedirAlumno();
@@ -49,28 +54,41 @@ public class Main {
             // hay que comprobar que no esté ya metido
             do {
 
-                System.out.println("En qué asignatura está matriculada/o el alumno " + i);
+                System.out.println("En qué asignatura está matriculada/o el alumno " + alumnos.get(i));
                 String nomAsig = sc.nextLine();
                 nomAsig = nomAsig.toUpperCase();
 
                 if (Arrays.asList(asignaturasValidas).contains(nomAsig)) {
-                    asignaturas.get(i).add(nomAsig);
+                    if(asignaturas.get(i).contains(nomAsig)){
+                        System.out.println("ya has añadido esta asignatura");
+                    } else{
+                        asignaturas.get(i).add(nomAsig);
+                    }
                 } else {
                     System.out.println("No es una asignatura válida");
                 }
                 System.out.println("Está matriculada en más asignaturas?");
                 respuesta = sc.nextLine();
             } while (respuesta.equalsIgnoreCase("si"));
-
         }
     }
 
     public static void asigNotas() {
-        //notas.get(notas.size() - 1).add(nota)
-        notas.add(new ArrayList<>()); // para añadir filas para cada nota
+        for (int i = 0; i < alumnos.size(); i++) {
+            notas.add(new ArrayList<>()); // para añadir filas para cada nota
+            for (int j = 0; j < asignaturas.get(i).size(); j++) {
+                System.out.println("Dime la nota del alumno " + alumnos.get(i) + " en la asignatura " + asignaturas.get(i).get(j));
+                notas.get(i).add(sc.nextInt());
+                sc.nextLine();
+            }
+        }
+        
     }
 
     public static void notaMediaAsig() {
+        double suma = 0;
+        int contador = 0;
+
         //hay que mirar si tiene la asignatura
         //si es asi, suma += notas.get(x).get(posicion)
         System.out.println("La nota media de la asignatura es: ");
