@@ -14,6 +14,7 @@ import java.util.Scanner;
 public class Main {
     public static Deque<String> pilaLibros;
     public static Scanner sc = new Scanner(System.in);
+
     public static void main(String[] args) {
         pilaLibros = new ArrayDeque<>();
         try {
@@ -22,53 +23,73 @@ public class Main {
             System.out.println("Ha ocurrido un error");
         }
     }
-    public static void menu(){
 
-        try {
-            System.out.println("Escoge una opción:" +
-                    "a) Añadir un libro a la pila.\n" +
-                    "b) Consultar el libro en la parte superior.\n" +
-                    "c) Retirar el libro en la parte superior.\n" +
-                    "d) Mostrar todos los libros en la pila.\n" +
-                    "e) Verificar si la pila está vacía.\n" +
-                    "f) Salir del programa.");
+    public static void menu() {
+        char letra = 0;
+        do {
+            try {
+                System.out.println("Escoge una opción: \n" +
+                        "a) Añadir un libro a la pila.\n" +
+                        "b) Consultar el libro en la parte superior.\n" +
+                        "c) Retirar el libro en la parte superior.\n" +
+                        "d) Mostrar todos los libros en la pila.\n" +
+                        "e) Verificar si la pila está vacía.\n" +
+                        "f) Salir del programa.");
 
-            char letra = sc.next().charAt(0);
+                letra = sc.next().charAt(0);
+                sc.nextLine();
 
-            switch (letra){
-                case 'a' -> anadirLibro();
-                case 'b' -> consultarLibro();
-                case 'c' -> retirarLibro();
-                case 'd' -> mostrarLibros();
-                case 'e' -> verificarEmpty();
-                case 'f' -> System.out.println("Finalizando el programa...");
+                switch (letra) {
+                    case 'a' -> anadirLibro();
+                    case 'b' -> consultarLibro();
+                    case 'c' -> retirarLibro();
+                    case 'd' -> mostrarLibros();
+                    case 'e' -> verificarEmpty();
+                    case 'f' -> System.out.println("Finalizando el programa...");
+                    default -> System.out.println("No es una opción válida");
+                }
+            } catch (Exception e) {
+                System.out.println("Ha ocurrido un error");
             }
+        } while (letra != 'f');
+    }
+
+    public static void anadirLibro() {
+        String nomLibro = "";
+        try {
+            System.out.println("Dime el nombre del libro");
+            nomLibro = sc.nextLine();
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            System.out.println("No has añadido un nombre válido");
         }
-
-
+        pilaLibros.addFirst(nomLibro);
     }
 
-    public static void anadirLibro(){
-
+    public static void consultarLibro() {
+        if(pilaLibros.isEmpty()){
+            System.out.println("No hay ningún libro.");
+        } else {
+            System.out.println("El nombre que está en la parte superior es: " + pilaLibros.peek());
+        }
     }
 
-    public static void consultarLibro(){
-
+    public static void retirarLibro() {
+        if (pilaLibros.isEmpty()) {
+            System.out.println("No se puede eliminar nada, la cola está vacía");
+        } else {
+            System.out.println("El libro que vamos a borrar es: " + pilaLibros.poll());
+        }
     }
 
-    public static void retirarLibro(){
-
+    public static void mostrarLibros() {
+        System.out.println("Los libros que hay son: " + pilaLibros);
     }
 
-    public static void mostrarLibros(){
-
+    public static void verificarEmpty() {
+        if (pilaLibros.isEmpty()) {
+            System.out.println("La cola está vacía");
+        } else {
+            System.out.println("La cola no está vacía");
+        }
     }
-
-    public static void verificarEmpty(){
-
-    }
-
-
 }
