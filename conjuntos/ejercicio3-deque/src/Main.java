@@ -16,8 +16,8 @@ public class Main {
     public static Scanner sc = new Scanner(System.in);
 
     public static void main(String[] args) {
-        pilaLibros = new ArrayDeque<>();
         try {
+            pilaLibros = new ArrayDeque<>();
             menu();
         } catch (Exception e) {
             System.out.println("Ha ocurrido un error");
@@ -77,12 +77,13 @@ public class Main {
         if (pilaLibros.isEmpty()) {
             System.out.println("No se puede eliminar nada, la cola está vacía");
         } else {
-            System.out.println("El libro que vamos a borrar es: " + pilaLibros.poll());
+            System.out.println("El libro que vamos a borrar es: " + pilaLibros.pop());
         }
     }
 
     public static void mostrarLibros() {
         System.out.println("Los libros que hay son: " + pilaLibros);
+        //*recorrerla con un forEach
     }
 
     public static void verificarEmpty() {
