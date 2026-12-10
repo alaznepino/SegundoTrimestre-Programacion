@@ -66,7 +66,7 @@ public class Main {
     }
 
     public static String pedirNombre() {
-        System.out.println("Dime el nombre del producto");
+        System.out.println("Dime el nombre del producto"); // queda validar nombre
         return sc.nextLine();
     }
 
