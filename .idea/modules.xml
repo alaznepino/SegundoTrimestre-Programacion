@@ -4,10 +4,14 @@
     <modules>
       <module fileurl="file://$PROJECT_DIR$/arrays/ejercicio1/ejercicio1.iml" filepath="$PROJECT_DIR$/arrays/ejercicio1/ejercicio1.iml" />
       <module fileurl="file://$PROJECT_DIR$/arraylists/ejercicio1-arraylist/ejercicio1-arraylist.iml" filepath="$PROJECT_DIR$/arraylists/ejercicio1-arraylist/ejercicio1-arraylist.iml" />
+      <module fileurl="file://$PROJECT_DIR$/conjuntos/ejercicio1-conjuntos/ejercicio1-conjuntos.iml" filepath="$PROJECT_DIR$/conjuntos/ejercicio1-conjuntos/ejercicio1-conjuntos.iml" />
       <module fileurl="file://$PROJECT_DIR$/arrays/ejercicio2/ejercicio2.iml" filepath="$PROJECT_DIR$/arrays/ejercicio2/ejercicio2.iml" />
       <module fileurl="file://$PROJECT_DIR$/arraylists/ejercicio2-arraylist/ejercicio2-arraylist.iml" filepath="$PROJECT_DIR$/arraylists/ejercicio2-arraylist/ejercicio2-arraylist.iml" />
+      <module fileurl="file://$PROJECT_DIR$/conjuntos/ejercicio2-conjuntos/ejercicio2-conjuntos.iml" filepath="$PROJECT_DIR$/conjuntos/ejercicio2-conjuntos/ejercicio2-conjuntos.iml" />
       <module fileurl="file://$PROJECT_DIR$/arrays/ejercicio3/ejercicio3.iml" filepath="$PROJECT_DIR$/arrays/ejercicio3/ejercicio3.iml" />
+      <module fileurl="file://$PROJECT_DIR$/conjuntos/ejercicio3-deque/ejercicio3-deque.iml" filepath="$PROJECT_DIR$/conjuntos/ejercicio3-deque/ejercicio3-deque.iml" />
       <module fileurl="file://$PROJECT_DIR$/arrays/ejercicio4/ejercicio4.iml" filepath="$PROJECT_DIR$/arrays/ejercicio4/ejercicio4.iml" />
+      <module fileurl="file://$PROJECT_DIR$/conjuntos/ejercicio4-map/ejercicio4-map.iml" filepath="$PROJECT_DIR$/conjuntos/ejercicio4-map/ejercicio4-map.iml" />
       <module fileurl="file://$PROJECT_DIR$/arrays/ejercicio5/ejercicio5.iml" filepath="$PROJECT_DIR$/arrays/ejercicio5/ejercicio5.iml" />
       <module fileurl="file://$PROJECT_DIR$/arrays/ejercicio6/ejercicio6.iml" filepath="$PROJECT_DIR$/arrays/ejercicio6/ejercicio6.iml" />
       <module fileurl="file://$PROJECT_DIR$/arrays/ejercicio7/ejercicio7.iml" filepath="$PROJECT_DIR$/arrays/ejercicio7/ejercicio7.iml" />
