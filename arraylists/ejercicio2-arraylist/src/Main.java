@@ -89,16 +89,29 @@ public class Main {
         double suma = 0;
         int contador = 0;
 
+        for (int i = 0; i < alumnos.size(); i++) {
+            if(asignaturas.get(i).contains("PROG")){
+                int pos = asignaturas.get(i).indexOf("PROG");
+                suma += notas.get(i).get(pos);
+                contador++;
+            }
+        }
+        if (contador >0){
+            System.out.println("La nota media de la asignatura es: " + suma / contador);
+        }
         //hay que mirar si tiene la asignatura
         //si es asi, suma += notas.get(x).get(posicion)
-        System.out.println("La nota media de la asignatura es: ");
     }
 
     public static void notaMediaAlumn() {
         //recorrer cada fila de alumnos con dos for
-        System.out.println("La nota media del alumno es: ");
-
+        double suma = 0;
+        for (int i = 0; i < alumnos.size(); i++) {
+            suma = 0;
+            for (int j = 0; j < notas.get(i).size(); j++) {
+                suma += notas.get(i).get(j);
+            }
+            System.out.println("La nota media del alumno es: " + suma/notas.get(i).size());
+        }
     }
-
-
 }
