@@ -73,10 +73,11 @@ public static void especiesAceptadas() {
     for (int i = 0; i < arrayEspecies.length; i++) {
         System.out.println("La especie " + (i + 1) + " es: " + arrayEspecies[i]);
     }
+    // array a list para mostrarlo con .toString
 }
 
 public static void agregarAnimal() {
-    System.out.println("Dime el nombre del animal");
+    System.out.println("Dime el nombre del animal"); //hay que asegurarse de que no está repetido
     String nomAnimal = sc.nextLine();
     System.out.println("Dime la especie del animal");
     String especie = sc.nextLine();
@@ -137,9 +138,5 @@ public static void adoptarAnimal() {
 }
 
 public static void registro() {
-    if(mapAnimalCuidador.isEmpty()){
-        System.out.println("La lista está vacía");
-    } else{
-
-    }
+    System.out.println(mapAnimalCuidador);
 }
