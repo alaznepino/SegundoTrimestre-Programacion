@@ -1,5 +1,5 @@
 //Escribe un programa que pida los datos necesarios para calcular la
-//longitud de una circunferencia (2 * PI * radio), su area ( PI * radio * ´
+//longitud de una circunferencia (2 * PI * radio), su área (PI * radio *
 //radio) y el volumen de una esfera (4 * PI * radio * radio * radio / 3)
 void main() {
     Scanner sc = new Scanner(System.in);
