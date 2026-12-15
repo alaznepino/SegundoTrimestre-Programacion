@@ -1,3 +1,6 @@
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 public class Alumno {
     private int codigo;
     private String nombre;
@@ -19,7 +22,11 @@ public class Alumno {
     }
 
     public void setCodigo(int codigo) {
-        this.codigo = codigo;
+        if (codigo >= 100 && codigo <= 999) { // aquí va la validación.
+            this.codigo = codigo;
+        } else {
+            System.out.println("El código no es válido");
+        }
     }
 
     public String getNombre() {
@@ -27,6 +34,9 @@ public class Alumno {
     }
 
     public void setNombre(String nombre) {
+//        Pattern pat = Pattern.compile();
+//        Matcher mat
+//        if(!Matcher.)
         this.nombre = nombre;
     }
 

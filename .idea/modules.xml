@@ -2,6 +2,9 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+      <module fileurl="file://$PROJECT_DIR$/POO/POO01/POO01.iml" filepath="$PROJECT_DIR$/POO/POO01/POO01.iml" />
+      <module fileurl="file://$PROJECT_DIR$/POO/POO02/POO02.iml" filepath="$PROJECT_DIR$/POO/POO02/POO02.iml" />
+      <module fileurl="file://$PROJECT_DIR$/POO/POO03/POO03.iml" filepath="$PROJECT_DIR$/POO/POO03/POO03.iml" />
       <module fileurl="file://$PROJECT_DIR$/arrays/ejercicio1/ejercicio1.iml" filepath="$PROJECT_DIR$/arrays/ejercicio1/ejercicio1.iml" />
       <module fileurl="file://$PROJECT_DIR$/arraylists/ejercicio1-arraylist/ejercicio1-arraylist.iml" filepath="$PROJECT_DIR$/arraylists/ejercicio1-arraylist/ejercicio1-arraylist.iml" />
       <module fileurl="file://$PROJECT_DIR$/conjuntos/ejercicio1-conjuntos/ejercicio1-conjuntos.iml" filepath="$PROJECT_DIR$/conjuntos/ejercicio1-conjuntos/ejercicio1-conjuntos.iml" />

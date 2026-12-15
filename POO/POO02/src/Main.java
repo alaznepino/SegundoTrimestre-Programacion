@@ -2,10 +2,20 @@
 //alumno guarda su código, nombre, domicilio y teléfono. Una vez
 //introducido sus datos, se visualizarán los datos del alumno que corresponda
 //con un código tecleado.
-public static ArrayList<Alumno> agenda = new ArrayList<>();
+public static ArrayList<Alumno> agenda;
 public static Scanner sc = new Scanner(System.in);
+public static boolean error;
+
+
+//Otra opcion:
+//public static Map<Integer, Alumno> mapAgenda = new Map<Integer, Alumno>() {
+//Y buscar al alumno por el código guardado en Integer.
 
 void main() {
+
+    agenda = new ArrayList<>();
+
+    // Alumnos pre creados
     Alumno a1 = new Alumno();
     a1.setCodigo(555);
     a1.setDomicilio("Calle uwu");
@@ -21,26 +31,79 @@ void main() {
     agenda.add(a1);
     agenda.add(a2);
 
-
     System.out.println(agenda);
 
-    anadirAlumno();
-    encontrarAlumno();
+    try {
+        anadirAlumno();
+        encontrarAlumno();
+    } catch (Exception e) {
+        System.out.println("Ha ocurrido un error");
+    }
 }
 
 public static void anadirAlumno() {
     Alumno a = new Alumno();
-    System.out.println("Dime su código");
-    a.setCodigo(sc.nextInt());
-    sc.nextLine();
-    System.out.println("Dime su domicilio");
-    a.setDomicilio(sc.nextLine());
-    System.out.println("Dime su nombre");
-    a.setNombre(sc.nextLine());
-    System.out.println("Dime su teléfono");
-    a.setTelefono(sc.nextInt());
-
+    try {
+        codigoAlumno(a);
+        domicilioAlumno(a);
+        nombreAlumno(a);
+        telefonoAlumno(a);
+    } catch (Exception e) {
+        System.out.println("Algo ha sucedido mal");
+    }
     agenda.add(a);
+}
+
+public static void codigoAlumno(Alumno a) {
+    do {
+        error = true;
+        try {
+            System.out.println("Dime su código (De 100 a 999)"); // aquí va el bucle de la validación
+            a.setCodigo(sc.nextInt());
+            sc.nextLine();
+            error = false;
+        } catch (Exception e) {
+            System.out.println("No has añadido un código correcto, vuelve a intentarlo");
+            sc.nextLine();
+        }
+    } while (error);
+}
+
+public static void domicilioAlumno(Alumno a) {
+    do {
+        try {
+            System.out.println("Dime su domicilio");
+            a.setDomicilio(sc.nextLine());
+        } catch (Exception e) {
+            System.out.println("No has añadido una dirección válida");
+        }
+    } while (error);
+}
+
+private static void nombreAlumno(Alumno a) {
+    do {
+        error = true;
+        try {
+            System.out.println("Dime su nombre");
+            a.setNombre(sc.nextLine());
+            error = false;
+        } catch (Exception e) {
+            System.out.println("No has añadido ");
+        }
+    } while(error);
+}
+
+public static void telefonoAlumno(Alumno a){
+    do {
+        error = true;
+        try {
+            System.out.println("Dime su teléfono");
+            a.setTelefono(sc.nextInt());
+            error = false;
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    } while(error);
 }
 
 public static void encontrarAlumno() {
@@ -53,3 +116,5 @@ public static void encontrarAlumno() {
         }
     }
 }
+
+
