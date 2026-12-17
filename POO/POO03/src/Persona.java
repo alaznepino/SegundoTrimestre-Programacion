@@ -73,5 +73,8 @@ public class Persona {
         this.ciudad = ciudad;
     }
 
+    //crear aqui un metodo que devuelva la edad con localdate
+    //crear metodo de mayor de edad
+    //crear metodo de ciudad
 
 }
