@@ -7,6 +7,8 @@ public class Pelicula {
     private String tipo;
     private ArrayList<Estudio> listaEstudios;
 
+    public Pelicula() {
+    }
 
     public Pelicula(String titulo, int anio, int duracion, String tipo, ArrayList<Estudio> listaEstudios) {
         this.titulo = titulo;

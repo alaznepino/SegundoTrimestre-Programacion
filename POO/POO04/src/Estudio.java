@@ -10,7 +10,7 @@ public class Estudio {
     private String pais;
     private ArrayList<Integer> telef;
 
-    public Estudio(String nombre, String ciudad, String direccion, String direccionWeb, int fecha_fundacion, String pais, ArrayList<Integer> telef) {
+    public Estudio(String nombre, String ciudad, String direccion, String direccionWeb, LocalDate fecha_fundacion, String pais, ArrayList<Integer> telef) {
         this.nombre = nombre;
         this.ciudad = ciudad;
         this.direccion = direccion;
