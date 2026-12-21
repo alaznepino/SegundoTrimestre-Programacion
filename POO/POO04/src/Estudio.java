@@ -10,6 +10,10 @@ public class Estudio {
     private String pais;
     private ArrayList<Integer> telef;
 
+    // constructor sobrecargado
+    public Estudio() {
+    }
+
     public Estudio(String nombre, String ciudad, String direccion, String direccionWeb, LocalDate fecha_fundacion, String pais, ArrayList<Integer> telef) {
         this.nombre = nombre;
         this.ciudad = ciudad;

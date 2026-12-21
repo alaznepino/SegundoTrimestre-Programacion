@@ -4,7 +4,7 @@ static ArrayList<Pelicula> listaPeliculas;
 static ArrayList<Estudio> listaEstudios;
 
 void main() {
-
+    //separar esto en metodos
     int tel1 = 333333;
     int tel2 = 333334;
     int tel3 = 333335;
@@ -61,25 +61,27 @@ public static void peliMasLarga() {
     System.out.println("La pelicula más larga es: " + masLarga.getTitulo());
     System.out.println("Los estudios que han trabajado en ella son: ");
     for (int i = 0; i < masLarga.getListaEstudios().size(); i++) {
-        System.out.println(masLarga.getListaEstudios().get(i).getNombre());
+        System.out.println((i+ 1) + ": " + masLarga.getListaEstudios().get(i).getNombre());
     }
 
 }
 
 public static void mayorNumProducidas() {
+    // otra forma: un array para guardar los contadores. despues mostrar el coincidente.
     int contadorMax = 0;
     String masEstudio = "";
-     for (int i = 0; i < listaEstudios.size(); i++) {
+    for (Estudio listaEstudio : listaEstudios) {
         int contador = 0;
-        for (int j = 0; j < listaPeliculas.size(); j++) {
-            if(listaPeliculas.get(j).getListaEstudios().contains(listaEstudios.get(i))){
+        for (Pelicula listaPelicula : listaPeliculas) {
+            if (listaPelicula.getListaEstudios().contains(listaEstudio)) {
                 contador++;
+                //un booleano para decir que la he encontrado
             }
         }
-            if(contador > contadorMax){
-                contadorMax = contador;
-                masEstudio = listaEstudios.get(i).getNombre();
-            }
+        if (contador > contadorMax) {
+            contadorMax = contador;
+            masEstudio = listaEstudio.getNombre();
+        }
 
     }
     System.out.println("El nombre del estudio que más peliculas ha hecho es: " + masEstudio);

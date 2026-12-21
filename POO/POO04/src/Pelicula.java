@@ -5,6 +5,8 @@ public class Pelicula {
     private int anio;
     private int duracion;
     private String tipo;
+
+    // relacion
     private ArrayList<Estudio> listaEstudios;
 
     public Pelicula() {
